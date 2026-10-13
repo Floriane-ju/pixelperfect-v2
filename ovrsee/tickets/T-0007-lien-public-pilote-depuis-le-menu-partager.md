@@ -2,11 +2,11 @@
 {
   "id": "T-0007",
   "titre": "Lien public piloté depuis le menu Partager",
-  "colonne": "en-cours",
+  "colonne": "fait",
   "priorite": "moyenne",
   "tags": ["ui", "partage"],
   "cree": "2026-10-12",
-  "maj": "2026-10-12",
+  "maj": "2026-10-13",
   "plan": null
 }
 ---

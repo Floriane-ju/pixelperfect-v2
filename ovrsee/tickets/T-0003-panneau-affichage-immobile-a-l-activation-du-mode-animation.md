@@ -2,11 +2,11 @@
 {
   "id": "T-0003",
   "titre": "Panneau Affichage immobile à l'activation du mode animation",
-  "colonne": "en-cours",
+  "colonne": "fait",
   "priorite": "basse",
   "tags": ["ui", "editeur"],
   "cree": "2026-10-12",
-  "maj": "2026-10-12",
+  "maj": "2026-10-13",
   "plan": null
 }
 ---

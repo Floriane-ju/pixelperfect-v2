@@ -2,14 +2,14 @@
 {
   "id": "T-0001",
   "titre": "Mode animation : timeline des calques",
-  "colonne": "revue",
+  "colonne": "fait",
   "priorite": "moyenne",
   "tags": [
     "editeur",
     "ui"
   ],
   "cree": "2026-10-12",
-  "maj": "2026-10-12",
+  "maj": "2026-10-13",
   "plan": "2026-10-12-mode-animation-calques-frames.md"
 }
 ---

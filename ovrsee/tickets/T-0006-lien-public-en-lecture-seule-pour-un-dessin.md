@@ -2,11 +2,11 @@
 {
   "id": "T-0006",
   "titre": "Lien public en lecture seule pour un dessin",
-  "colonne": "en-cours",
+  "colonne": "fait",
   "priorite": "moyenne",
   "tags": ["partage", "supabase"],
   "cree": "2026-10-12",
-  "maj": "2026-10-12",
+  "maj": "2026-10-13",
   "plan": null
 }
 ---

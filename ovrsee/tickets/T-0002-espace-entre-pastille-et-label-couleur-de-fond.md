@@ -2,11 +2,11 @@
 {
   "id": "T-0002",
   "titre": "Espace entre pastille et label « Couleur de fond »",
-  "colonne": "en-cours",
+  "colonne": "fait",
   "priorite": "basse",
   "tags": ["ui", "editeur"],
   "cree": "2026-10-12",
-  "maj": "2026-10-12",
+  "maj": "2026-10-13",
   "plan": null
 }
 ---

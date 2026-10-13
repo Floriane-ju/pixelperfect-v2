@@ -2,11 +2,11 @@
 {
   "id": "T-0004",
   "titre": "Réordonner les frames de la timeline par glisser-déposer",
-  "colonne": "en-cours",
+  "colonne": "fait",
   "priorite": "moyenne",
   "tags": ["ui", "editeur"],
   "cree": "2026-10-12",
-  "maj": "2026-10-12",
+  "maj": "2026-10-13",
   "plan": null
 }
 ---
