@@ -262,7 +262,7 @@ export function Editor() {
 
   return (
     <EditorContext value={editorCtx}>
-      <main className={styles.editor}>
+      <main className={styles.editor} data-bg={bgColor}>
         <a className="skip-link" href="#canvas">Aller au canvas</a>
         <ToolDock
           tool={tool}
@@ -298,7 +298,6 @@ export function Editor() {
           <Topbar />
           <div
             className={styles.canvasArea}
-            data-bg={bgColor}
             style={{ ['--checker-opacity' as string]: String(gridOpacity) } as CSSProperties}
           >
             <span className={cx(styles.corner, styles.cornerTl)} aria-hidden="true" />

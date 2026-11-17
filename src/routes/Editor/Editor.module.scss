@@ -1,4 +1,6 @@
 .editor {
+  // Fond choisi (blanc/gris/noir) : posé ici pour que toile et vignettes de calques le partagent.
+  --canvas-bg: #{$white};
   display: flex;
   width: 100%;
   height: 100dvh;
@@ -8,6 +10,9 @@
   @include phone-only {
     flex-direction: column;
   }
+
+  &[data-bg='gray'] { --canvas-bg: #{$gray}; }
+  &[data-bg='black'] { --canvas-bg: #{$black}; }
 }
 
 .workspace {
@@ -19,9 +24,8 @@
   flex-direction: column;
 }
 
-// Zone de dessin : papier tramé ; le fond choisi (blanc/gris/noir) colore la toile seule.
+// Zone de dessin : papier tramé ; le fond choisi colore la toile seule.
 .canvasArea {
-  --canvas-bg: #{$white};
   position: relative;
   flex: 1;
   min-height: 0;
@@ -30,9 +34,6 @@
   justify-content: center;
   overflow: hidden;
   touch-action: none;
-
-  &[data-bg='gray'] { --canvas-bg: #{$gray}; }
-  &[data-bg='black'] { --canvas-bg: #{$black}; }
 }
 
 // Coins de coupe : 3 pixels rouges de 4 px à chaque angle de la zone de dessin.

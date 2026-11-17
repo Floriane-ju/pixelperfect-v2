@@ -3,7 +3,7 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  background: $color-field;
+  background: var(--canvas-bg, #{$white});
   border: $border-thin;
 }
 
