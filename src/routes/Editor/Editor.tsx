@@ -84,8 +84,7 @@ export function Editor() {
   const {
     color, drawingColors, openPanel, setOpenPanel, hoveredColor, setHoveredColor,
     editColorMode, editColorPanelRef,
-    isNormalPick, displayedRecentColors,
-    handleColorChange, commitRecentColor, handlePanelToggle, handleEditDrawingColor,
+    handleColorChange, handlePanelToggle, handleEditDrawingColor,
   } = useColorPalette({ drawing, setDrawing, scheduleSave, pushHistory, latestDataRef, rightSidebarRef });
 
   const selection = useSelection({
@@ -179,15 +178,10 @@ export function Editor() {
 
   const handlePickColor = useCallback((c: HexColor) => {
     handleColorChange(c);
-    commitRecentColor(c);
     setTool('pencil');
-  }, [handleColorChange, commitRecentColor]);
+  }, [handleColorChange]);
 
-  const handlePastedColor = useCallback((hex: HexColor) => {
-    handleColorChange(hex);
-    commitRecentColor(hex);
-  }, [handleColorChange, commitRecentColor]);
-  useHexPaste(handlePastedColor);
+  useHexPaste(handleColorChange);
 
   const handleHoverLeave = useCallback(() => setHoveredColor(null), [setHoveredColor]);
 
@@ -361,15 +355,13 @@ export function Editor() {
         <ColorRail
           ref={rightSidebarRef}
           color={color}
-          recentColors={displayedRecentColors}
           drawingColors={drawingColors}
           editingColor={editColorMode?.originalColor}
-          highlightFirstRecent={isNormalPick}
           pickerOpen={openPanel === 'color' && !editColorMode}
           onPickerToggle={() => handlePanelToggle('color')}
           picker={openPanel === 'color' && !editColorMode && (
             <ColorPanel className={styles.colorPanel} onClose={handlePanelClose}>
-              <ColorPicker value={color} onChange={handleColorChange} onColorHover={setHoveredColor} recentColors={displayedRecentColors} drawingColors={drawingColors} />
+              <ColorPicker value={color} onChange={handleColorChange} onColorHover={setHoveredColor} drawingColors={drawingColors} />
             </ColorPanel>
           )}
           onColorChange={handleColorChange}
@@ -385,7 +377,7 @@ export function Editor() {
             anchorY={editColorMode.pickerY}
             onClose={handlePanelClose}
           >
-            <ColorPicker value={color} onChange={handleColorChange} onColorHover={setHoveredColor} recentColors={displayedRecentColors} drawingColors={drawingColors} />
+            <ColorPicker value={color} onChange={handleColorChange} onColorHover={setHoveredColor} drawingColors={drawingColors} />
           </ColorPanel>
         )}
 

@@ -6,7 +6,6 @@ import styles from './ColorPicker.module.scss';
 export interface ColorPickerProps {
   value: HexColor;
   onChange: (color: HexColor) => void;
-  recentColors: HexColor[];
   drawingColors: HexColor[];
   onColorHover?: (color: HexColor | null) => void;
 }
@@ -50,7 +49,7 @@ function isValidHex(s: string): s is HexColor {
   return /^#[0-9a-fA-F]{6}$/.test(s);
 }
 
-export function ColorPicker({ value, onChange, recentColors, drawingColors, onColorHover }: ColorPickerProps) {
+export function ColorPicker({ value, onChange, drawingColors, onColorHover }: ColorPickerProps) {
   const [hsv, setHsv] = useState<HSV>(() => hexToHsv(value));
   const [hexInput, setHexInput] = useState<string>(value);
 
@@ -101,7 +100,7 @@ export function ColorPicker({ value, onChange, recentColors, drawingColors, onCo
 
   const currentHex = hsvToHex(hsv.h, hsv.s, hsv.v);
 
-  const renderSwatches = (label: string, colors: HexColor[], withHover: boolean) => (
+  const renderSwatches = (label: string, colors: HexColor[]) => (
     <div className={styles.section}>
       <span className={styles.sectionLabel}>{label}</span>
       <div className={styles.swatches}>
@@ -114,8 +113,8 @@ export function ColorPicker({ value, onChange, recentColors, drawingColors, onCo
             title={c}
             aria-label={`Choisir ${c}`}
             onClick={() => onChange(c)}
-            onPointerEnter={withHover ? () => onColorHover?.(c) : undefined}
-            onPointerLeave={withHover ? () => onColorHover?.(null) : undefined}
+            onPointerEnter={() => onColorHover?.(c)}
+            onPointerLeave={() => onColorHover?.(null)}
           />
         ))}
       </div>
@@ -165,8 +164,7 @@ export function ColorPicker({ value, onChange, recentColors, drawingColors, onCo
         />
       </div>
 
-      {drawingColors.length > 0 && renderSwatches('Couleurs du dessin', drawingColors, true)}
-      {recentColors.length > 0 && renderSwatches('Couleurs récentes', recentColors, false)}
+      {drawingColors.length > 0 && renderSwatches('Couleurs du dessin', drawingColors)}
     </div>
   );
 }

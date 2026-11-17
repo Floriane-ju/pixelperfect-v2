@@ -5,12 +5,9 @@ import styles from './ColorRail.module.scss';
 
 export interface ColorRailProps {
   color: HexColor;
-  recentColors: HexColor[];
   drawingColors: HexColor[];
   /** Couleur d'origine en cours d'édition (aperçu de la nouvelle teinte sur sa pastille). */
   editingColor?: HexColor;
-  /** La première récente est la couleur courante (choix normal, pas une édition). */
-  highlightFirstRecent: boolean;
   pickerOpen: boolean;
   onPickerToggle: () => void;
   /** Sélecteur ancré au rail, rendu quand `pickerOpen`. */
@@ -22,9 +19,9 @@ export interface ColorRailProps {
   ref?: Ref<HTMLElement>;
 }
 
-/** Rail encre des couleurs, à droite de l'éditeur : couleur active, récentes, couleurs du dessin. */
+/** Rail encre des couleurs, à droite de l'éditeur : couleur active, couleurs du dessin. */
 export function ColorRail({
-  color, recentColors, drawingColors, editingColor, highlightFirstRecent,
+  color, drawingColors, editingColor,
   pickerOpen, onPickerToggle, picker,
   onColorChange, onEditDrawingColor, onHoverEnter, onHoverLeave, ref,
 }: ColorRailProps) {
@@ -44,23 +41,6 @@ export function ColorRail({
         {picker}
       </div>
       <span className={styles.hex}>{color.toUpperCase()}</span>
-
-      {recentColors.length > 0 && (
-        <>
-          <span className={styles.divider} aria-hidden="true" />
-          <span className={styles.heading} aria-hidden="true">Récent</span>
-          <div className={styles.swatches} role="group" aria-label="Couleurs récentes">
-            {recentColors.map((c, i) => (
-              <ColorSwatch
-                key={c}
-                color={c}
-                isPreview={highlightFirstRecent && i === 0}
-                onColorChange={onColorChange}
-              />
-            ))}
-          </div>
-        </>
-      )}
 
       {drawingColors.length > 0 && (
         <>

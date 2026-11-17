@@ -74,11 +74,6 @@
   }
 }
 
-.swatches {
-  @include swatch-column;
-  flex-shrink: 0;
-}
-
 .swatchesScroll {
   @include swatch-column;
   flex: 0 1 auto;

@@ -2,8 +2,6 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import type { Dispatch, MutableRefObject, RefObject, SetStateAction } from 'react';
 import type { DrawingData, DrawingRow, HexColor } from '@/types';
 
-const MAX_RECENT_COLORS = 4;
-
 export type OpenPanel = 'layers' | 'color' | 'ref' | 'export' | null;
 
 interface UseColorPaletteParams {
@@ -17,7 +15,6 @@ interface UseColorPaletteParams {
 
 export function useColorPalette({ drawing, setDrawing, scheduleSave, pushHistory, latestDataRef, rightSidebarRef }: UseColorPaletteParams) {
   const [color, setColor] = useState<HexColor>('#000000');
-  const [recentColors, setRecentColors] = useState<HexColor[]>([]);
   const [openPanel, setOpenPanel] = useState<OpenPanel>(null);
   const [hoveredColor, setHoveredColor] = useState<HexColor | null>(null);
   const [editColorMode, setEditColorMode] = useState<{ originalColor: HexColor; pickerY: number } | null>(null);
@@ -68,13 +65,6 @@ export function useColorPalette({ drawing, setDrawing, scheduleSave, pushHistory
     }
   }, [setDrawing, scheduleSave]);
 
-  const commitRecentColor = useCallback((c: HexColor) => {
-    setRecentColors(recents => {
-      const filtered = recents.filter(r => r !== c);
-      return [c, ...filtered].slice(0, MAX_RECENT_COLORS);
-    });
-  }, []);
-
   const closeColorPanel = useCallback(() => {
     const editMode = editColorModeRef.current;
     if (editMode) {
@@ -84,11 +74,9 @@ export function useColorPalette({ drawing, setDrawing, scheduleSave, pushHistory
       }
       editColorModeRef.current = null;
       setEditColorMode(null);
-    } else {
-      commitRecentColor(colorRef.current);
     }
     setOpenPanel(null);
-  }, [pushHistory, scheduleSave, commitRecentColor]);
+  }, [pushHistory, scheduleSave]);
 
   const handlePanelToggle = useCallback((panel: 'layers' | 'color' | 'ref' | 'export') => {
     if (panel === 'color') {
@@ -122,14 +110,8 @@ export function useColorPalette({ drawing, setDrawing, scheduleSave, pushHistory
     return () => document.removeEventListener('pointerdown', handler);
   }, [openPanel, closeColorPanel, rightSidebarRef]);
 
-  const isNormalPick = openPanel === 'color' && !editColorMode;
-  const displayedRecentColors = isNormalPick
-    ? [color, ...recentColors.filter(c => c !== color)].slice(0, MAX_RECENT_COLORS)
-    : recentColors;
-
   return {
     color,
-    recentColors,
     drawingColors,
     openPanel,
     setOpenPanel,
@@ -137,10 +119,7 @@ export function useColorPalette({ drawing, setDrawing, scheduleSave, pushHistory
     setHoveredColor,
     editColorMode,
     editColorPanelRef,
-    isNormalPick,
-    displayedRecentColors,
     handleColorChange,
-    commitRecentColor,
     closeColorPanel,
     handlePanelToggle,
     handleEditDrawingColor,
