@@ -2,14 +2,15 @@
 {
   "id": "T-0009",
   "titre": "Panneau calques : calque actif visible et nouveau calque au-dessus",
-  "colonne": "en-cours",
+  "colonne": "fait",
   "priorite": "moyenne",
   "tags": [
     "ui"
   ],
   "cree": "2026-11-27",
   "maj": "2026-11-27",
-  "plan": null
+  "plan": null,
+  "fait": "2026-11-27T11:02:21.062Z"
 }
 ---
 

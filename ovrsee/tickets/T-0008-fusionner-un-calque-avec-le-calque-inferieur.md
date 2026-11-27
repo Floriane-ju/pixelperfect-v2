@@ -2,12 +2,13 @@
 {
   "id": "T-0008",
   "titre": "Fusionner un calque avec le calque inférieur",
-  "colonne": "en-cours",
+  "colonne": "fait",
   "priorite": "moyenne",
   "tags": [],
   "cree": "2026-11-27",
   "maj": "2026-11-27",
-  "plan": null
+  "plan": null,
+  "fait": "2026-11-27T10:53:02.937Z"
 }
 ---
 
