@@ -1,4 +1,4 @@
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useLayoutEffect, useRef, useState } from 'react';
 import type { KeyboardEvent, MouseEvent, PointerEvent } from 'react';
 import { Button } from '@/components/Button';
 import { Icons } from '@/components/Icons';
@@ -98,6 +98,12 @@ export function LayerPanel({
     [reversed, layers.length, onReorder, onSelect, itemRefs]
   );
 
+  // À l'ouverture et à chaque changement de calque actif : le calque actif reste visible dans la liste.
+  const listRef = useRef<HTMLUListElement>(null);
+  useLayoutEffect(() => {
+    listRef.current?.querySelector('[aria-selected="true"]')?.scrollIntoView({ block: 'nearest' });
+  }, [activeLayerId]);
+
   return (
     <div className={styles.panel} role="group" aria-labelledby="layer-panel-title">
       <div className={styles.header}>
@@ -114,7 +120,7 @@ export function LayerPanel({
           disabled={atLayerCap}
         />
       </div>
-      <ul className={styles.list} role="listbox">
+      <ul ref={listRef} className={styles.list} role="listbox">
         {reversed.map((layer, index) => {
           const isActive = layer.id === activeLayerId;
           const isDragging = drag?.id === layer.id;

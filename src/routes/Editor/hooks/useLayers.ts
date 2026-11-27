@@ -7,13 +7,14 @@ import { resizeLayers } from '../resizeLayers';
 
 interface UseLayersParams {
   setDrawing: Dispatch<SetStateAction<DrawingRow | null>>;
+  activeLayerId: string;
   setActiveLayerId: Dispatch<SetStateAction<string>>;
   scheduleSave: () => void;
   pushHistory: (before: DrawingData) => void;
   latestDataRef: MutableRefObject<DrawingData | null>;
 }
 
-export function useLayers({ setDrawing, setActiveLayerId, scheduleSave, pushHistory, latestDataRef }: UseLayersParams) {
+export function useLayers({ setDrawing, activeLayerId, setActiveLayerId, scheduleSave, pushHistory, latestDataRef }: UseLayersParams) {
   const handleLayerChange = useCallback(
     (layerId: string, pixels: Record<string, HexColor>) => {
       setDrawing(prev => {
@@ -71,12 +72,15 @@ export function useLayers({ setDrawing, setActiveLayerId, scheduleSave, pushHist
         opacity: 1,
         visible: true,
       };
-      const layers = [...prev.data.layers, newLayer];
+      // Juste au-dessus du calque actif ; tout en haut s'il est introuvable.
+      const activeIdx = prev.data.layers.findIndex(l => l.id === activeLayerId);
+      const insertIdx = activeIdx < 0 ? prev.data.layers.length : activeIdx + 1;
+      const layers = [...prev.data.layers.slice(0, insertIdx), newLayer, ...prev.data.layers.slice(insertIdx)];
       return { ...prev, data: { ...prev.data, layers } };
     });
     setActiveLayerId(newId);
     scheduleSave();
-  }, [latestDataRef, pushHistory, setDrawing, setActiveLayerId, scheduleSave]);
+  }, [latestDataRef, pushHistory, setDrawing, activeLayerId, setActiveLayerId, scheduleSave]);
 
   const handleLayerReorder = useCallback((fromId: string, toId: string, position: 'before' | 'after') => {
     if (fromId === toId) return;
