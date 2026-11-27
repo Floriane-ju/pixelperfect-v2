@@ -23,6 +23,7 @@ export interface LayerPanelProps {
   onAdd: () => void;
   onReorder: (fromId: string, toId: string, position: 'before' | 'after') => void;
   onMergeDown: (id: string) => void;
+  onCopySvg: (id: string) => void;
 }
 
 export function LayerPanel({
@@ -37,6 +38,7 @@ export function LayerPanel({
   onAdd,
   onReorder,
   onMergeDown,
+  onCopySvg,
 }: LayerPanelProps) {
   const reversed = [...layers].reverse();
   const canDelete = layers.length > 1;
@@ -196,6 +198,10 @@ export function LayerPanel({
                   icon: 'layers',
                   disabled: index === reversed.length - 1,
                   onClick: () => onMergeDown(layer.id),
+                }, {
+                  label: 'Copier en SVG',
+                  icon: 'export',
+                  onClick: () => onCopySvg(layer.id),
                 }]}
               />
             </li>

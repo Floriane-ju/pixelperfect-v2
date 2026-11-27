@@ -33,7 +33,7 @@ export function Topbar() {
   const snackbar = useSnackbar();
 
   // La coche ne s'affiche que si le presse-papier a réellement accepté l'écriture.
-  const copyWithFeedback = (copy: () => Promise<void>) => {
+  const copyWithFeedback = (copy: () => Promise<void>, onCopied?: () => void) => {
     // Appel synchrone (geste utilisateur exigé par iOS) ; sans presse-papier (contexte non sécurisé),
     // navigator.clipboard est undefined et l'appel lève avant toute promesse.
     let pending: Promise<void>;
@@ -44,6 +44,7 @@ export function Topbar() {
     }
     pending.then(
       () => {
+        if (onCopied) return onCopied();
         setCopied(true);
         setTimeout(() => setCopied(false), COPIED_FEEDBACK_MS);
       },
@@ -131,6 +132,13 @@ export function Topbar() {
                   onDelete={onLayerDelete}
                   onReorder={onLayerReorder}
                   onMergeDown={onLayerMergeDown}
+                  onCopySvg={(id) => copyWithFeedback(() => {
+                    const layer = getCommittedLayers().find(l => l.id === id);
+                    if (!layer) return Promise.reject(new Error('Calque introuvable'));
+                    // Contenu du calque seul, même masqué : buildLayersSvg ignore les calques invisibles.
+                    return navigator.clipboard.writeText(
+                      buildLayersSvg([{ ...layer, visible: true }], canvasWidth, canvasHeight));
+                  }, () => snackbar.show('Calque copié en SVG'))}
                 />
               )}
             </div>
