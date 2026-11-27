@@ -28,6 +28,7 @@
 
 ### Gestion des calques
 - Ajout, suppression, duplication de calques (1 calque minimum)
+- Fusion avec le calque inférieur (appui long, clic droit ou menu « ⋯ » du calque)
 - Réorganisation par glisser-déposer (support tactile)
 - Renommage par double-clic
 - Visibilité et opacité par calque (0–100 %)

@@ -33,4 +33,14 @@ describe('Menu — item interrupteur', () => {
     expect(copy).toHaveBeenCalledOnce();
     expect(screen.queryByRole('menu')).toBeNull();
   });
+
+  it('ne laisse pas un pointerdown dans le menu atteindre document (panneau hôte)', async () => {
+    const onDocPointerDown = vi.fn();
+    document.addEventListener('pointerdown', onDocPointerDown);
+    render(<Menu items={[{ label: 'Fusionner', onClick: vi.fn() }]} />);
+    await openMenu();
+    fireEvent.pointerDown(screen.getByRole('menuitem', { name: 'Fusionner' }));
+    document.removeEventListener('pointerdown', onDocPointerDown);
+    expect(onDocPointerDown).not.toHaveBeenCalled();
+  });
 });

@@ -36,6 +36,7 @@ export interface EditorContextValue {
   onLayerDuplicate: (id: string) => void;
   onLayerDelete: (id: string) => void;
   onLayerReorder: (fromId: string, toId: string, position: 'before' | 'after') => void;
+  onLayerMergeDown: (id: string) => void;
   onBack: () => void;
   refImage: RefImageInfo | null;
   refImageError: string | null;

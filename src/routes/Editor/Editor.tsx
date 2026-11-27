@@ -79,7 +79,7 @@ export function Editor() {
   const setFps = useCallback((v: number) => updateSettings({ fps: v }), [updateSettings]);
 
   const { canUndo, canRedo, pushHistory, handleDrawStart, handleDrawEnd, handleUndo, handleRedo } = useUndoRedo({ latestDataRef, setDrawing, scheduleSave });
-  const { handleLayerChange, handleCanvasResize, handleLayerVisibilityToggle, handleLayerDuplicate, handleLayerAdd, handleLayerDelete, handleLayerReorder } = useLayers({ setDrawing, setActiveLayerId, scheduleSave, pushHistory, latestDataRef });
+  const { handleLayerChange, handleCanvasResize, handleLayerVisibilityToggle, handleLayerDuplicate, handleLayerAdd, handleLayerDelete, handleLayerReorder, handleLayerMergeDown } = useLayers({ setDrawing, setActiveLayerId, scheduleSave, pushHistory, latestDataRef });
   const { refImage, refImageError, clearRefImageError, handleRefImageImport, handleRefImageRemove, handleRefImageTransform, handleCapturePixels } = useReferenceImage({ canvasDisplaySize, activeLayerId, drawing, handleLayerChange, pushHistory, latestDataRef });
   const {
     color, drawingColors, openPanel, setOpenPanel, hoveredColor, setHoveredColor,
@@ -236,6 +236,7 @@ export function Editor() {
     onLayerDuplicate: afterCommit(handleLayerDuplicate),
     onLayerDelete: afterCommit(handleLayerDelete),
     onLayerReorder: afterCommit(handleLayerReorder),
+    onLayerMergeDown: afterCommit(handleLayerMergeDown),
     onBack: handleBack,
     refImage: topbarRefImage,
     refImageError,

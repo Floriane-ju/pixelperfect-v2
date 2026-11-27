@@ -1,11 +1,13 @@
-import { useCallback, useState } from 'react';
-import type { KeyboardEvent } from 'react';
+import { useCallback, useRef, useState } from 'react';
+import type { KeyboardEvent, MouseEvent, PointerEvent } from 'react';
 import { Button } from '@/components/Button';
 import { Icons } from '@/components/Icons';
+import { Menu } from '@/components/Menu';
 import { cx } from '@/lib/cx';
 import { MAX_LAYERS } from '@/lib/drawingValidation';
 import type { PixelLayer } from '@/types';
 import { useDragReorder } from '@/routes/Editor/hooks/useDragReorder';
+import { useLongPress } from '@/routes/Editor/hooks/useLongPress';
 import { LayerThumbnail } from './LayerThumbnail';
 import styles from './LayerPanel.module.scss';
 
@@ -20,6 +22,7 @@ export interface LayerPanelProps {
   onDelete: (id: string) => void;
   onAdd: () => void;
   onReorder: (fromId: string, toId: string, position: 'before' | 'after') => void;
+  onMergeDown: (id: string) => void;
 }
 
 export function LayerPanel({
@@ -33,6 +36,7 @@ export function LayerPanel({
   onDelete,
   onAdd,
   onReorder,
+  onMergeDown,
 }: LayerPanelProps) {
   const reversed = [...layers].reverse();
   const canDelete = layers.length > 1;
@@ -44,6 +48,21 @@ export function LayerPanel({
     onDrop: (fromId, toId, pos) => onReorder(fromId, toId, pos === 'before' ? 'after' : 'before'),
   });
   const [announcement, setAnnouncement] = useState<string>('');
+
+  // Un seul appui à la fois : le calque pressé est mémorisé au pointerdown.
+  const [menuLayerId, setMenuLayerId] = useState<string | null>(null);
+  const pressedIdRef = useRef<string | null>(null);
+  const longPress = useLongPress({ onLongPress: () => setMenuLayerId(pressedIdRef.current) });
+  const handleItemPointerDown = (e: PointerEvent<HTMLLIElement>, id: string) => {
+    // Boutons et poignée de glissé gardent leur propre geste.
+    if ((e.target as Element).closest(`button, .${styles.handle}`)) return;
+    pressedIdRef.current = id;
+    longPress.handlers.onPointerDown(e);
+  };
+  const handleItemContextMenu = (e: MouseEvent<HTMLLIElement>, id: string) => {
+    e.preventDefault();
+    setMenuLayerId(id);
+  };
 
   /**
    * `reversed` est l'ordre d'affichage : l'index 0 est le calque du dessus. Les positions
@@ -118,6 +137,9 @@ export function LayerPanel({
               tabIndex={isActive ? 0 : -1}
               onClick={() => onSelect(layer.id)}
               onKeyDown={(e) => handleLayerKeyDown(e, layer, index)}
+              {...longPress.handlers}
+              onPointerDown={(e) => handleItemPointerDown(e, layer.id)}
+              onContextMenu={(e) => handleItemContextMenu(e, layer.id)}
             >
               <span
                 className={styles.handle}
@@ -156,6 +178,19 @@ export function LayerPanel({
                 aria-label="Supprimer le calque"
                 disabled={!canDelete}
                 onClick={e => { e.stopPropagation(); if (canDelete) onDelete(layer.id); }}
+              />
+              <Menu
+                ariaLabel={`Options du calque ${layer.name}`}
+                triggerTitle="Plus d'options"
+                triggerSize="sm"
+                open={menuLayerId === layer.id}
+                onOpenChange={(open) => setMenuLayerId(open ? layer.id : null)}
+                items={[{
+                  label: 'Fusionner avec le calque inférieur',
+                  icon: 'layers',
+                  disabled: index === reversed.length - 1,
+                  onClick: () => onMergeDown(layer.id),
+                }]}
               />
             </li>
           );

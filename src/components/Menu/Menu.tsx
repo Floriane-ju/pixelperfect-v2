@@ -126,6 +126,8 @@ export function Menu({
           className={styles.menu}
           style={{ top: position.top, left: position.left }}
           onClick={(e) => e.stopPropagation()}
+          // Porté hors de son panneau hôte (ex. Calques) : son useOutsideDismiss ne doit pas le fermer.
+          onPointerDown={(e) => e.stopPropagation()}
           onKeyDown={handleMenuKeyDown}
         >
           {items.map((item, idx) => {

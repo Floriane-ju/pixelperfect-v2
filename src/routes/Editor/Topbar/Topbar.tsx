@@ -20,7 +20,7 @@ export function Topbar() {
   const {
     drawingId, title, canShare, canUndo, canRedo, onUndo, onRedo,
     activeLayerId, animationMode, layers, canvasWidth, canvasHeight, onCanvasResize, openPanel, onPanelToggle, onPanelClose,
-    onLayerAdd, onLayerSelect, onLayerVisibilityToggle, onLayerDuplicate, onLayerDelete, onLayerReorder,
+    onLayerAdd, onLayerSelect, onLayerVisibilityToggle, onLayerDuplicate, onLayerDelete, onLayerReorder, onLayerMergeDown,
     onBack, onRename, refImage, getCommittedLayers,
   } = useEditorContext();
   const rename = useInlineRename({ currentName: title, onRename });
@@ -130,6 +130,7 @@ export function Topbar() {
                   onDuplicate={onLayerDuplicate}
                   onDelete={onLayerDelete}
                   onReorder={onLayerReorder}
+                  onMergeDown={onLayerMergeDown}
                 />
               )}
             </div>
